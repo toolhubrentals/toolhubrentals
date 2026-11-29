@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToolHub Rentals</title>
+<meta name="description" content="Rent concrete and demolition, electrical, power and plumbing tools by the day, week, two weeks or month. Book online.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23141414%22/%3E%3Cpolygon%20points%3D%2232.00%2C8.00%2052.78%2C20.00%2052.78%2C44.00%2032.00%2C56.00%2011.22%2C44.00%2011.22%2C20.00%22%20fill%3D%22%23FFC72C%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2210%22%20fill%3D%22%23141414%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain-spoken rental counter, quick to scan, easy to book
+   IDEA: the shop pegboard: every tool hangs with a price tag
+   PICTURE: pegboard of tools on the safety-orange hero
+   COLOUR and TYPE: tool yellow, black, hardboard tan; Archivo condensed + Inter
+   LAYOUT: header, hero, filters and tool grid, how it works, booking form, footer */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ef,#121316);--ink:light-dark(#17181b,#f1efe9);--card:light-dark(#fff,#1c1e22);
+--line:light-dark(#dcd8ce,#30333a);--mut:light-dark(#5b5852,#aaa69e);--soft:light-dark(#ece8df,#1a1c20);
+--or:#ffc72c;--ord:light-dark(#7a5600,#ffc72c);--char:#17181b;--tan:#c99a62}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:80%;line-height:1.05;margin:0;text-wrap:balance}
+a{color:var(--ord)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:8px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid var(--char);cursor:pointer}
+.btn.dark{background:var(--char);color:#fff}.btn.ghost{background:transparent;color:var(--char)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.chip:focus-visible{outline:3px solid #1f5cff;outline-offset:2px}
+/* header */
+header{position:sticky;top:0;z-index:5;background:var(--char);color:#fff}
+.bar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 22px Archivo,sans-serif;font-stretch:78%}
+.logo .lockup{height:38px;width:auto;display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+nav a{color:#e9e6df;text-decoration:none;font-weight:500}nav a:hover{color:var(--or)}
+.call{color:var(--or);font-weight:600;text-decoration:none;white-space:nowrap}
+/* hero */
+.hero{background:var(--or);color:var(--char)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:900}
+.hero p{font-size:18px;max-width:34em;margin:18px 0 26px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.peg{width:100%;height:auto;display:block;filter:drop-shadow(0 18px 24px rgba(0,0,0,.25))}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;font-weight:600;font-size:15px}
+.facts span::before{content:"";display:inline-block;width:8px;height:8px;background:var(--char);border-radius:50%;margin-right:8px;vertical-align:2px}
+/* catalog */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+h2{font-size:clamp(32px,4vw,46px);font-weight:850}
+.sub{color:var(--mut);margin:8px 0 0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:24px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--char);color:#fff;border-color:var(--char)}
+:root[data-theme=dark] .chip[aria-pressed=true]{background:var(--or);color:var(--char);border-color:var(--or)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{background:var(--or);color:var(--char);border-color:var(--or)}}
+.search{margin-left:auto;flex:1 1 220px;max-width:320px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:16px Inter,sans-serif}
+textarea{min-height:96px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;position:relative}
+.card .ph{aspect-ratio:4/3;border-radius:8px;object-fit:cover;width:100%;background:var(--soft)}
+.cat{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mut)}
+.cat svg{width:22px;height:22px;flex:none}
+.card h3{font-size:24px;font-weight:800}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.card .dep{font-size:13px}
+.mdl{font-size:14px;font-weight:600;margin-top:-4px}
+.est small#estDep{margin-top:4px}
+.card ul{margin:0;padding-left:18px;font-size:14px}
+.tag{margin-top:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1.5px solid var(--char);border-radius:8px;overflow:hidden;position:relative}
+:root[data-theme=dark] .tag{border-color:var(--line)}
+.tag div{padding:8px 4px;text-align:center;border-left:1.5px solid var(--line)}.tag div:first-child{border-left:0}
+.tag small{display:block;font-size:13px;color:var(--mut)}
+.tag b{font:800 20px Archivo,sans-serif;font-stretch:85%;white-space:nowrap}
+.card .btn{width:100%;background:var(--or);border-color:var(--or);color:var(--char)}
+.empty{padding:40px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:12px}
+.note{font-size:13px;color:var(--mut);margin-top:16px}
+/* how */
+.how{background:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px;margin-top:24px}
+.step{border-top:4px solid var(--or);padding-top:14px}
+.step h3{font-size:24px;margin-bottom:6px}.step p{margin:0;color:var(--mut)}
+.terms{margin-top:28px;display:flex;flex-wrap:wrap;gap:8px}
+.doc{margin-top:24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.cta2{display:flex;gap:10px;flex-wrap:wrap}.btn.ghost2{background:transparent;color:var(--ink);border-color:var(--line)}
+.doc>svg{width:34px;height:34px;flex:none}.doc>div{flex:1 1 240px}.doc p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.terms span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px}
+/* form */
+.book .wrap{max-width:680px}
+form{display:grid;gap:16px;margin-top:24px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+label i{color:var(--ord);font-style:normal}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.seg label{margin:0;min-height:46px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;font-weight:500}
+.seg input:checked+label{background:var(--char);color:#fff;border-color:var(--char)}
+.seg input:focus-visible+label{outline:3px solid #1f5cff;outline-offset:2px}
+.est{background:var(--char);color:#fff;border-radius:12px;padding:18px 20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.est small{display:block;color:#bdb9b1;font-size:13px}
+.est b{font:800 clamp(28px,5vw,40px) Archivo,sans-serif;font-stretch:85%;color:var(--or);white-space:nowrap}
+.est .ret{font-weight:600}
+.hp{position:absolute;left:-9999px}
+.submit{background:var(--or);border-color:var(--or);color:var(--char);font-size:17px;min-height:52px}
+.status{border-radius:10px;padding:14px 16px;display:none}
+.status.ok{display:block;background:light-dark(#e3f4e8,#15301e);border:1px solid #2f9e57}
+.status.err{display:block;background:light-dark(#fde8e1,#3a1a10);border:1px solid var(--or)}
+.fine{font-size:13px;color:var(--mut);margin:0}
+/* footer */
+footer{background:var(--char);color:#d8d4cc}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between}
+footer h3{color:#fff;font-size:24px;margin-bottom:6px}footer p{margin:2px 0}footer a{color:var(--or)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.peg{max-width:460px;margin:0 auto}}
+@media(max-width:600px){nav{display:none}.bar{flex-wrap:nowrap}.logo .lockup{height:30px}.call{margin-left:auto;font-size:15px}.row{grid-template-columns:minmax(0,1fr)}.search{max-width:none;margin-left:0}.seg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.swing{animation:none!important}}
+.swing{transform-origin:330px 52px;animation:sw 4s ease-in-out infinite}
+@keyframes sw{0%,100%{transform:rotate(0)}50%{transform:rotate(3deg)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="logo" href="#top"><svg class="lockup" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 24.8 640.7 154.6"><path d="M27.284161376953126 128.0V49.423675537109375H2.6605224609375V24.799999999999997H81.05909729003906V49.423675537109375H56.68414306640625V128.0Z" fill="#ffffff"/><defs><mask id="n1"><rect x="27.1" y="-33.0" width="218.8" height="218.8" fill="#fff"/><circle cx="136.5" cy="76.4" r="22.97" fill="#000"/></mask></defs><polygon points="136.47,21.70 183.84,49.05 183.84,103.75 136.47,131.10 89.10,103.75 89.10,49.05" fill="#FFC72C" mask="url(#n1)"/><defs><mask id="n2"><rect x="127.1" y="-33.0" width="218.8" height="218.8" fill="#fff"/><circle cx="236.5" cy="76.4" r="22.97" fill="#000"/></mask></defs><polygon points="236.45,21.70 283.82,49.05 283.82,103.75 236.45,131.10 189.09,103.75 189.09,49.05" fill="#FFC72C" mask="url(#n2)"/><path d="M296.817222400559 128.0V24.799999999999997H326.2172040900121V103.37632446289062H363.969761463059V128.0Z" fill="#ffffff"/><path d="M373.617222400559 128.0V24.799999999999997H403.0172040900121V63.43684692382813H422.0986982306371V24.799999999999997H451.49867992009024V128.0H422.0986982306371V87.96183776855469H403.0172040900121V128.0ZM505.4395276984106 129.8Q493.2856000861059 129.8 484.5244291266332 125.91184692382814Q475.7632581671606 122.02369384765625 471.09352855290274 113.48356781005859Q466.42379893864495 104.94344177246094 466.42379893864495 91.08818054199219V24.799999999999997H495.82378062809806V91.92108154296875Q495.82378062809806 98.1973876953125 497.85666331852775 102.06777496337891Q499.88954600895744 105.93816223144532 505.19084300602776 105.93816223144532Q510.5908246954809 105.93816223144532 512.748049732102 102.06777496337891Q514.9052747687231 98.1973876953125 514.9052747687231 91.92108154296875V24.799999999999997H544.3052564581762V91.08818054199219Q544.3052564581762 104.94344177246094 539.6611844977269 113.48356781005859Q535.0171125372777 122.02369384765625 526.354626270188 125.91184692382814Q517.6921400030981 129.8 505.4395276984106 129.8ZM559.317222400559 128.0V24.799999999999997H608.1815992316136Q616.1789686163793 24.799999999999997 622.3822568854223 27.778288269042967Q628.5855451544652 30.756576538085938 632.1401487311254 36.30854949951172Q635.6947523077855 41.8605224609375 635.6947523077855 49.853945922851565Q635.6947523077855 56.66315307617188 633.590806384934 61.41381072998047Q631.4868604620824 66.16446838378906 627.9322568854222 69.2355224609375Q624.3776533087621 72.30657653808595 619.9250226935277 74.15V74.75Q624.8315992316137 76.24605407714844 628.8125181158911 79.02302703857423Q632.7934370001684 81.80000000000001 635.19738292302 86.65526123046875Q637.6013288458715 91.5105224609375 637.6013288458715 99.16841430664063Q637.6013288458715 107.91183776855469 633.6500135382544 114.40723419189453Q629.6986982306371 120.90263061523437 622.8500135382543 124.4513153076172Q616.0013288458715 128.0 607.305274768723 128.0ZM588.3224653204809 104.0H601.6803022345433Q604.5381940802465 104.0 606.342140003098 101.6Q608.1460859259496 99.2 608.1460859259496 94.4Q608.1460859259496 92.15 607.3191129645238 90.275Q606.492140003098 88.4 605.0138517340552 87.35000000000001Q603.5355634650122 86.30000000000001 601.6803022345433 86.30000000000001H588.3224653204809ZM588.3224653204809 65.0H600.2671491583715Q602.2724103888403 65.0 603.7250410040747 63.875Q605.177671619309 62.75 605.9553022345433 60.65Q606.7329328497777 58.55 606.7329328497777 55.400000000000006Q606.7329328497777 52.10000000000001 604.877671619309 49.775000000000006Q603.0224103888403 47.45 600.2671491583715 47.45H588.3224653204809Z" fill="#ffffff"/><path d="M3.549020507812501 179.3768251953125V150.5H27.583930664062507Q30.741231445312508 150.5 32.80835742187501 151.79606298828125Q34.87548339843751 153.0921259765625 35.90995898437501 155.20901416015624Q36.94443457031251 157.32590234375 36.94443457031251 159.82672753906252Q36.94443457031251 162.5713291015625 35.64425976562501 164.81832910156248Q34.34408496093751 167.0653291015625 31.731861328125007 168.3709794921875L37.63560937500001 179.3768251953125H27.988488281250007L23.198642578125007 169.77158105468752H12.101414062500004V179.3768251953125ZM12.101414062500004 163.452447265625H24.792796875000004Q26.333118164062505 163.452447265625 27.255754394531255 162.52569921875Q28.178390625000006 161.598951171875 28.178390625000006 160.066853515625Q28.178390625000006 159.031455078125 27.762041015625005 158.30740624999999Q27.345691406250005 157.583357421875 26.592880371093756 157.2108330078125Q25.840069335937507 156.83830859375 24.792796875000004 156.83830859375H12.101414062500004ZM106.17677083140826 179.3768251953125V150.5H136.2797786439083V156.83830859375H114.75198958140827V161.688447265625H133.60000227672077V167.8213291015625H114.75198958140827V173.0385166015625H136.61577864390827V179.3768251953125ZM205.90652115500404 179.3768251953125V150.5H213.55593521750404L228.52622818625403 163.972935546875Q228.91245181906655 164.297984375 229.50867545187904 164.89055761718748Q230.10489908469154 165.483130859375 230.7527101198478 166.11770410156248Q231.40052115500404 166.75227734375 231.89722037375404 167.26450097656252H232.27887076437904Q232.25969595969153 166.5231025390625 232.2309337526603 165.38270410156252Q232.20217154562903 164.2423056640625 232.20217154562903 163.3566552734375V150.5H240.29713834250404V179.3768251953125H232.75089908469153L218.14945963156654 166.1923935546875Q217.15241080344154 165.3058203125 216.05036197531655 164.22248486328124Q214.94831314719153 163.1391494140625 214.28361392844153 162.4781005859375H213.94396353781653Q213.96313834250404 163.04692578125 213.98231314719152 164.2521494140625Q214.00148795187903 165.457373046875 214.00148795187903 166.856169921875V179.3768251953125ZM320.8740478457873 179.3768251953125V157.3833857421875H308.3607753848498V150.5H341.9397138614123V157.3833857421875H329.4264414004748V179.3768251953125ZM407.0797981693831 179.3768251953125 421.2767210209456 150.5H430.7832405521956L444.9801634037581 179.3768251953125H435.7292942631331L433.5470989506331 174.74948339843752H418.0508626225081L415.89149250532057 179.3768251953125ZM420.9132405521956 168.4878740234375H430.6847210209456L428.0551272709456 162.6187841796875Q427.8907776615706 162.225259765625 427.5944910404769 161.504861328125Q427.2982044193831 160.784462890625 426.97909260297683 159.96500146484374Q426.6599807865706 159.1455400390625 426.3906311771956 158.44112744140625Q426.1212815678206 157.73671484375 425.9879807865706 157.3979873046875H425.6748059818831Q425.3652815678206 158.16951171875002 424.96216975141436 159.1702109375Q424.5590579350081 160.17091015625 424.1865335209456 161.1104345703125Q423.8140091068831 162.049958984375 423.5428343021956 162.637958984375ZM512.6557721257914 179.3768251953125V150.5H521.2081656804788V172.493439453125H539.7484176336038V179.3768251953125ZM623.2242089728246 179.8808251953125Q619.6971318243872 179.8808251953125 616.6357050665747 179.459Q613.5742783087621 179.0371748046875 611.2725019415747 177.98534960937502Q608.9707255743872 176.9335244140625 607.6710121954809 175.05128662109377Q606.3712988165746 173.169048828125 606.3712988165746 170.271048828125Q606.3712988165746 170.187048828125 606.3712988165746 170.04963623046876Q606.3712988165746 169.9122236328125 606.4132988165746 169.7825732421875H614.7903915900122Q614.7483915900121 169.95057324218752 614.7388041876684 170.1359228515625Q614.7292167853246 170.3212724609375 614.7292167853246 170.5239716796875Q614.7292167853246 171.803146484375 615.7034404181371 172.54225830078124Q616.6776640509496 173.2813701171875 618.4581113165746 173.57948193359374Q620.2385585821996 173.87759375000002 622.5960546759496 173.87759375000002Q623.5858027228246 173.87759375000002 624.6193759650121 173.818244140625Q625.6529492071996 173.75889453125 626.6157602423559 173.60595751953127Q627.5785712775122 173.4530205078125 628.3446201056372 173.16632128906252Q629.1106689337621 172.8796220703125 629.5671933478246 172.426748046875Q630.0237177618872 171.9738740234375 630.0237177618872 171.332Q630.0237177618872 170.4226015625 629.0595429571997 169.89714013671875Q628.0953681525122 169.37167871093752 626.4496059454809 169.05439208984376Q624.8038437384497 168.73710546875 622.7609067267309 168.488755859375Q620.7179697150121 168.24040625 618.5280327032933 167.89481884765627Q616.3380956915746 167.5492314453125 614.2951586798558 166.94023144531252Q612.2522216681372 166.3312314453125 610.6064594611059 165.3195810546875Q608.9606972540746 164.3079306640625 607.9965224493872 162.71786767578124Q607.0323476446996 161.1278046875 607.0323476446996 158.8333291015625Q607.0323476446996 156.5434267578125 608.1923618048559 154.87530078125002Q609.3523759650121 153.2071748046875 611.4478027228247 152.12476220703127Q613.5432294806371 151.042349609375 616.3969428595434 150.5191748046875Q619.2506562384497 149.996 622.6152294806371 149.996Q626.0446279181372 149.996 628.8353412970434 150.52693701171876Q631.6260546759496 151.0578740234375 633.6297192267309 152.127048828125Q635.6333837775121 153.1962236328125 636.7112231329809 154.8205244140625Q637.7890624884496 156.4448251953125 637.7890624884496 158.631552734375V159.212251953125H629.4959697150122V158.8716787109375Q629.4959697150122 157.9933291015625 628.7390468634496 157.31356689453125Q627.9821240118872 156.6338046875 626.5340263556373 156.22521728515625Q625.0859286993872 155.8166298828125 623.0160546759497 155.8166298828125Q620.5398593634496 155.8166298828125 618.9465869025121 156.126154296875Q617.3533144415746 156.4356787109375 616.5968530157934 156.972552734375Q615.8403915900121 157.5094267578125 615.8403915900121 158.147650390625Q615.8403915900121 158.9995244140625 616.8045663946996 159.4962236328125Q617.7687411993871 159.9929228515625 619.4145034064184 160.281447265625Q621.0602656134497 160.5699716796875 623.1032026251685 160.8183212890625Q625.1461396368871 161.0666708984375 627.336076648606 161.41043310546877Q629.5260136603247 161.7541953125 631.5689506720435 162.33078271484374Q633.6118876837621 162.9073701171875 635.2576498907933 163.90578271484375Q636.9034120978247 164.9041953125 637.8675869025121 166.42943310546877Q638.8317617071997 167.9546708984375 638.8317617071997 170.1843212890625Q638.8317617071997 173.658447265625 636.8198735236059 175.79816064453127Q634.8079853400121 177.9378740234375 631.2840971564184 178.909349609375Q627.7602089728247 179.8808251953125 623.2242089728246 179.8808251953125Z" fill="#FFC72C"/></svg><span id="bizName" class="sr">ToolHub Rentals</span></a>
+    <nav><a href="#tools">Tools</a><a href="#how">How it works</a><a href="#book">Book</a><a href="#contact">Contact</a></nav>
+    <a class="call" id="callTop" href="#">Call</a>
+  </div>
+</header>
+
+<section class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Rent the tools you need, by the day, week or month</h1>
+      <p>Pro-grade rotary hammers, saws, drills, grinders and more from Hilti, DeWalt, Milwaukee, Bosch and Makita. Pick a tool, choose the day you need it, and send a booking request. We'll confirm by phone or email.</p>
+      <div class="cta"><a class="btn dark" href="#tools">Browse tools</a><a class="btn ghost" href="#book">Book a tool</a></div>
+      <div class="facts"><span>Daily, weekly, bi-weekly and monthly rates</span><span>Clean, tested tools</span><span id="areaFact">Serving Southwestern Ontario and the GTA</span></div>
+    </div>
+    <svg class="peg" viewBox="0 0 560 400" role="img" aria-label="Pegboard with a drill, hammer, wrench, saw and pipe wrench hanging on it">
+      <defs>
+        <pattern id="holes" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="14" cy="14" r="3.2" fill="#8a643a"/></pattern>
+        <linearGradient id="board" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d7aa70"/><stop offset="1" stop-color="#bf8f56"/></linearGradient>
+        <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9edf1"/><stop offset="1" stop-color="#98a2ad"/></linearGradient>
+      </defs>
+      <rect x="10" y="10" width="540" height="380" rx="14" fill="#7a5530"/>
+      <rect x="18" y="16" width="524" height="366" rx="10" fill="url(#board)"/>
+      <rect x="18" y="16" width="524" height="366" rx="10" fill="url(#holes)"/>
+      <rect x="18" y="16" width="524" height="6" rx="3" fill="#e9c592" opacity=".7"/>
+      <!-- drill -->
+      <g transform="translate(60 70)">
+        <rect x="0" y="6" width="120" height="58" rx="18" fill="#17181b"/>
+        <rect x="6" y="10" width="108" height="10" rx="5" fill="#3a3d44"/>
+        <rect x="120" y="22" width="30" height="26" rx="5" fill="url(#metal)"/>
+        <rect x="150" y="31" width="44" height="8" rx="3" fill="#98a2ad"/>
+        <path d="M34 62h40l-8 92H44z" fill="#ffc72c" stroke="#17181b" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="28" y="150" width="56" height="34" rx="8" fill="#17181b"/>
+        <rect x="34" y="156" width="44" height="6" rx="3" fill="#3a3d44"/>
+      </g>
+      <!-- hammer -->
+      <g class="swing">
+        <rect x="322" y="70" width="18" height="190" rx="8" fill="#a8743c" stroke="#5c3d1c" stroke-width="3"/>
+        <path d="M282 46h96l16 14-16 14h-96z" fill="url(#metal)" stroke="#4d5560" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="318" y="200" width="26" height="64" rx="10" fill="#17181b"/>
+      </g>
+      <!-- wrench -->
+      <g transform="rotate(-8 450 210)">
+        <rect x="440" y="80" width="22" height="200" rx="10" fill="url(#metal)" stroke="#4d5560" stroke-width="3"/>
+        <path d="M426 70a26 26 0 1 1 50 0l-12 6v-22h-26v22z" fill="url(#metal)" stroke="#4d5560" stroke-width="3" stroke-linejoin="round"/>
+        <circle cx="451" cy="290" r="18" fill="none" stroke="#98a2ad" stroke-width="10"/>
+      </g>
+      <!-- saw -->
+      <g transform="translate(60 285)">
+        <path d="M70 6h170l10 42H70z" fill="url(#metal)" stroke="#4d5560" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M70 48h180" stroke="#4d5560" stroke-width="3" stroke-dasharray="6 4"/>
+        <path d="M0 0h78v54H0z" rx="10" fill="#ffc72c" stroke="#17181b" stroke-width="5" stroke-linejoin="round"/>
+        <rect x="16" y="14" width="40" height="22" rx="8" fill="#c99a62" stroke="#17181b" stroke-width="4"/>
+      </g>
+      <!-- price tag -->
+      <g transform="translate(250 150) rotate(6)">
+        <path d="M0 18L18 0h86v68H18L0 50z" fill="#fff" stroke="#17181b" stroke-width="3"/>
+        <circle cx="16" cy="34" r="5" fill="#17181b"/>
+        <text x="34" y="30" font-family="Archivo,sans-serif" font-weight="800" font-size="15" fill="#17181b">DAY</text>
+        <text x="34" y="56" font-family="Archivo,sans-serif" font-weight="900" font-size="24" fill="#17181b">$25</text>
+      </g>
+      <path d="M266 184l-24-60" stroke="#17181b" stroke-width="2"/>
+    </svg>
+  </div>
+</section>
+
+<section class="band" id="tools">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Our tools and rates</h2><p class="sub">Every tool lists its daily, weekly, two-week and monthly price. Tap "Book this tool" to request it.</p></div>
+    </div>
+    <div class="tools" role="group" aria-label="Filter tools">
+      <div id="chips" style="display:contents"></div>
+      <input class="search" id="q" type="search" placeholder="Search tools" aria-label="Search tools">
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Prices in CAD, before tax.</p>
+  </div>
+</section>
+
+<section class="band how" id="how">
+  <div class="wrap">
+    <h2>How booking works</h2>
+    <div class="steps">
+      <div class="step"><h3>Pick a tool and a date</h3><p>Choose the tool, the day you need it and how long you'll keep it. You'll see the price and return date right away.</p></div>
+      <div class="step"><h3>We confirm</h3><p>We check availability and call, text or email you to confirm your booking and pickup time.</p></div>
+      <div class="step"><h3>Pick up, work, return</h3><p>Grab the tool on your start day and bring it back by the return date shown on your booking.</p></div>
+    </div>
+    <div class="terms" id="terms"></div>
+    <div class="doc">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>
+      <div><b>Rental agreement and liability waiver</b><p>Every customer signs this before pickup. Sign it online in about 5 minutes, or print the PDF and bring it signed.</p></div>
+      <div class="cta2"><a class="btn dark" href="agreement.html">Sign online</a><a class="btn ghost2" href="ToolHub-Rental-Agreement-and-Waiver.pdf" target="_blank" rel="noopener">Download PDF</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band book" id="book">
+  <div class="wrap">
+    <h2>Book a tool</h2>
+    <p class="sub">Send a request and we'll confirm availability. Fields marked <span style="color:var(--ord)">*</span> are required.</p>
+    <form id="form" name="booking" method="POST" novalidate>
+      <input type="hidden" name="estimate" id="fEst">
+      <input type="hidden" name="return-date" id="fRet">
+      <p class="hp"><label>Leave this empty <input name="_honey" tabindex="-1" autocomplete="off"></label></p>
+      <div><label for="fName">Full name <i>*</i></label><input id="fName" name="name" autocomplete="name" required></div>
+      <div class="row">
+        <div><label for="fEmail">Email <i>*</i></label><input id="fEmail" name="email" type="email" autocomplete="email" required></div>
+        <div><label for="fPhone">Phone <i>*</i></label><input id="fPhone" name="phone" type="tel" autocomplete="tel" required></div>
+      </div>
+      <div><label for="fTool">Tool <i>*</i></label><select id="fTool" name="tool" required><option value="">Choose a tool</option></select></div>
+      <div>
+        <label id="perLbl">Rental rate <i>*</i></label>
+        <div class="seg" role="radiogroup" aria-labelledby="perLbl">
+          <input type="radio" name="rate" id="pD" value="Daily" checked><label for="pD">Daily</label>
+          <input type="radio" name="rate" id="pW" value="Weekly"><label for="pW">Weekly</label>
+          <input type="radio" name="rate" id="pB" value="Bi-weekly"><label for="pB">Bi-weekly</label>
+          <input type="radio" name="rate" id="pM" value="Monthly"><label for="pM">Monthly</label>
+        </div>
+      </div>
+      <div><label for="fLoc">City or town where you need it <i>*</i></label><input id="fLoc" name="location" autocomplete="address-level2" placeholder="For example, London, Kitchener or Mississauga" required></div>
+      <div class="row">
+        <div><label for="fDate">Date you need it <i>*</i></label><input id="fDate" name="start-date" type="date" required></div>
+        <div><label for="fCount" id="countLbl">Number of days <i>*</i></label><input id="fCount" name="length" type="number" min="1" max="30" value="1" inputmode="numeric" required></div>
+      </div>
+      <div class="est" aria-live="polite">
+        <div><small>Estimated rental</small><b id="estAmt">$0</b><small id="estDep">Plus deposit (varies by tool)</small></div>
+        <div><small>Return by</small><span class="ret" id="estRet">Pick a tool and date</span></div>
+      </div>
+      <div><label for="fMsg">Anything else?</label><textarea id="fMsg" name="message" placeholder="Other tools you need, pickup time, questions"></textarea></div>
+      <button class="btn submit" type="submit" id="send">Send booking request</button>
+      <div class="status" id="status" role="status"></div>
+      <p class="fine">This is a request, not a confirmed booking. Estimate is before tax. Valid ID and a deposit are required at pickup; the deposit varies by tool. You will need to sign our <a href="agreement.html">rental agreement and waiver</a> before pickup.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <div><h3 id="footName">ToolHub Rentals</h3><p id="footArea"></p></div>
+    <div><p><b>Phone:</b> <a id="footPhone" href="#"></a></p><p><b>Email:</b> <a id="footEmail" href="#"></a></p><p id="footHours"></p></div>
+  </div>
+</footer>
+
+<script src="tools.js"></script>
+<script>
+{
+/* Business details and tools live in tools.js */
+
+const CATS = {
+  concrete:{label:"Concrete & demo", ico:'<path d="M4 18h16M7 18l2-8h6l2 8M10 10V5h4v5" />'},
+  electrical:{label:"Electrical", ico:'<path d="M13 3L6 13h5l-1 8 7-10h-5z" />'},
+  power:{label:"Power tools", ico:'<path d="M4 8h11v6H4zM15 10h4M8 14l-1 6h4l1-6" />'},
+  plumbing:{label:"Plumbing", ico:'<path d="M4 7h7v4h5a4 4 0 0 1 4 4v4h-4v-4h-5v-2H4z" />'}
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => "$" + Number(n).toLocaleString("en-CA",{maximumFractionDigits:2});
+const ico = c => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${CATS[c].ico}</svg>`;
+const $ = id => document.getElementById(id);
+
+// business details
+const tel = BIZ.phone.replace(/[^\d+]/g,"");
+document.title = BIZ.name + " | Tool rental in Southwestern Ontario and the GTA";
+$("bizName").textContent = BIZ.name; $("footName").textContent = BIZ.name;
+$("callTop").textContent = "Call " + BIZ.phone; $("callTop").href = "tel:" + tel;
+$("footPhone").textContent = BIZ.phone; $("footPhone").href = "tel:" + tel;
+$("footEmail").textContent = BIZ.email; $("footEmail").href = "mailto:" + BIZ.email;
+$("footArea").textContent = BIZ.area; $("footHours").textContent = BIZ.hours; $("areaFact").textContent = BIZ.area;
+$("terms").innerHTML = BIZ.terms.map(t => `<span>${esc(t)}</span>`).join("");
+
+// filters
+let cat = "all", q = "";
+const usedCats = Object.entries(CATS).filter(([k]) => TOOLS.some(t => t.cat === k));
+const chipList = [["all","All tools"], ...usedCats.map(([k,v]) => [k, v.label])];
+$("chips").innerHTML = chipList.map(([k,l]) => `<button type="button" class="chip" data-c="${k}" aria-pressed="${k==="all"}">${esc(l)}</button>`).join("");
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  cat = b.dataset.c;
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+  render();
+});
+$("q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
+
+function render(){
+  const list = TOOLS.map((t,i) => ({...t,i})).filter(t => (cat==="all" || t.cat===cat) && (!q || (t.name+" "+(t.brand||"")+" "+(t.model||"")+" "+t.desc+" "+CATS[t.cat].label).toLowerCase().includes(q)));
+  $("grid").innerHTML = list.length ? list.map(t => `
+    <article class="card">
+      ${t.img ? `<img class="ph" src="${esc(t.img)}" alt="${esc(t.name)}" loading="lazy">` : ""}
+      <div class="cat">${ico(t.cat)}${esc(CATS[t.cat].label)}</div>
+      <h3>${esc(t.name)}</h3>
+      ${t.brand ? `<div class="mdl">${esc(t.brand)}${t.model ? " · " + esc(t.model) : ""}</div>` : ""}
+      <p>${esc(t.desc)}</p>
+      ${t.specs && t.specs.length ? `<ul>${t.specs.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
+      <div class="tag"><div><small>Day</small><b>${money(t.day)}</b></div><div><small>Week</small><b>${money(t.week)}</b></div><div><small>2 weeks</small><b>${money(t.biweek)}</b></div><div><small>Month</small><b>${money(t.month)}</b></div></div>
+      <p class="dep">${t.deposit ? "Deposit " + money(t.deposit) : "Deposit varies by tool"} · Valid ID required</p>
+      <button class="btn" type="button" data-book="${t.i}">Book this tool</button>
+    </article>`).join("") : `<div class="empty">No tools match. Try another word or category.</div>`;
+}
+$("grid").addEventListener("click", e => {
+  const b = e.target.closest("[data-book]"); if (!b) return;
+  $("fTool").value = TOOLS[b.dataset.book].name; update();
+  $("book").scrollIntoView(); setTimeout(() => $("fDate").focus({preventScroll:true}), 400);
+});
+render();
+
+// booking form
+$("fTool").innerHTML += usedCats.map(([k,v]) =>
+  `<optgroup label="${esc(v.label)}">${TOOLS.filter(t => t.cat===k).map(t => `<option>${esc(t.name)}</option>`).join("")}</optgroup>`).join("");
+const pad = n => String(n).padStart(2,"0");
+const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+$("fDate").min = iso(new Date());
+const UNIT = {Daily:{key:"day",days:1,lbl:"Number of days",max:30}, Weekly:{key:"week",days:7,lbl:"Number of weeks",max:12}, "Bi-weekly":{key:"biweek",days:14,lbl:"Number of 2-week periods",max:6}, Monthly:{key:"month",months:1,lbl:"Number of months",max:12}};
+const rate = () => document.querySelector('input[name=rate]:checked').value;
+
+function update(){
+  const u = UNIT[rate()];
+  $("countLbl").innerHTML = esc(u.lbl) + " <i>*</i>"; $("fCount").max = u.max;
+  let n = Math.max(1, Math.min(u.max, parseInt($("fCount").value,10) || 1));
+  const t = TOOLS.find(x => x.name === $("fTool").value);
+  const total = t ? t[u.key] * n : 0;
+  $("estAmt").textContent = money(total);
+  $("estDep").textContent = t && t.deposit ? "Plus " + money(t.deposit) + " deposit" : "Plus deposit (varies by tool)";
+  $("fEst").value = t ? money(total) + " (" + n + " x " + rate().toLowerCase() + " at " + money(t[u.key]) + ")" : "";
+  const v = $("fDate").value;
+  if (v && t) {
+    const [y,m,d] = v.split("-").map(Number);
+    const r = u.months ? new Date(y, m-1+n, d) : new Date(y, m-1, d + u.days*n);
+    const txt = r.toLocaleDateString("en-CA",{weekday:"long",month:"long",day:"numeric",year:"numeric"});
+    $("estRet").textContent = txt; $("fRet").value = txt;
+  } else { $("estRet").textContent = t ? "Pick your start date" : "Pick a tool and date"; $("fRet").value = ""; }
+}
+["fTool","fDate","fCount"].forEach(id => $(id).addEventListener("input", update));
+document.querySelectorAll('input[name=rate]').forEach(r => r.addEventListener("change", update));
+
+const show = (cls, html) => { const s = $("status"); s.className = "status " + cls; s.innerHTML = html; };
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const f = e.target;
+  const bad = [...f.querySelectorAll("[required]")].find(el => !el.value.trim() || !el.checkValidity());
+  const digits = $("fPhone").value.replace(/\D/g,"");
+  if (bad) { show("err", "Please fill in: " + esc((bad.labels[0]?.textContent || "a required field").replace("*","").trim()) + "."); bad.focus(); return; }
+  if (digits.length < 10) { show("err", "Please enter a phone number with area code."); $("fPhone").focus(); return; }
+  if ($("fDate").value < $("fDate").min) { show("err", "Please choose today or a later date."); $("fDate").focus(); return; }
+  update();
+  $("send").disabled = true; $("send").textContent = "Sending...";
+  try {
+    if (window.self !== window.top) throw new Error("preview");
+    const data = Object.fromEntries(new FormData(f));
+    if (data._honey) { show("ok", "Thanks!"); return; }
+    delete data._honey;
+    data._subject = "New booking request: " + data.tool + " from " + data["start-date"];
+    data._template = "table"; data._captcha = "false";
+    const res = await fetch("https://formsubmit.co/ajax/" + BIZ.formEmail, {method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(data)});
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok || String(j.success) !== "true") throw new Error(j.message || res.status);
+    show("ok", `<b>Thanks, ${esc($("fName").value.split(" ")[0])}! Your request is in.</b><br>We'll confirm <b>${esc($("fTool").value)}</b> (${esc($("fLoc").value)}) for ${esc(new Date($("fDate").value+"T12:00").toLocaleDateString("en-CA",{weekday:"long",month:"long",day:"numeric"}))} by phone or email soon.<br><a href="agreement.html?tool=${encodeURIComponent($("fTool").value)}">Save time at pickup: sign your rental agreement online now</a>`);
+    f.reset(); $("fCount").value = 1; update();
+  } catch (err) {
+    const preview = window.self !== window.top;
+    const why = String(err && err.message || "");
+    show("err", preview
+      ? "Preview only: the form starts sending once the site is live."
+      : /activat/i.test(why)
+        ? `This booking form is not activated yet. Open the email from FormSubmit sent to ${esc(BIZ.formEmail)} (check Spam), click <b>Activate Form</b>, then send the booking again.`
+        : location.protocol === "file:"
+          ? "This page is open from your computer, so it can't send. Upload the site and try the form on your live web address."
+          : `Sorry, your request didn't go through. Please call ${esc(BIZ.phone)} or email ${esc(BIZ.email)}.`);
+  } finally { $("send").disabled = false; $("send").textContent = "Send booking request"; }
+});
+update();
+}
+</script>
+</body>
+</html>
