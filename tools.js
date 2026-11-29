@@ -6,8 +6,11 @@
 var BIZ = {
   name: "ToolHub Rentals",
   phone: "647-945-4101",
-  email: "toolhubrentals@gmail.com",
+  email: "info@toolhubrentals.ca",
   formEmail: "toolhubrentals@gmail.com",   // booking requests and signed agreements are emailed here (via FormSubmit)
+  // Availability: paste the link to your Google Sheet here. In the sheet, click Share and set
+  // General access to "Anyone with the link" (Viewer). Leave it empty ("") to turn the check off.
+  availabilitySheet: "",
   area: "Serving Southwestern Ontario and the GTA",
   hours: "Mon to Sat, 7 am to 6 pm",
   terms: ["Valid ID required", "Deposit required, amount varies by tool"]
